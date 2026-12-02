@@ -93,7 +93,11 @@ export function canShowPassword(reservationDate: string, startTime: string): boo
   const showFrom = addHours(reservationStart, -24)
   return now >= showFrom
 }
-
+// 예약 시작 시각(KST) 전까지만 취소 가능. 시작 시각이 지난 예약은 취소할 수 없다.
+export function canCancelReservation(reservationDate: string, startTime: string): boolean {
+  const reservationStart = new Date(`${reservationDate}T${startTime.substring(0, 8)}+09:00`)
+  return new Date() < reservationStart
+}
 // 서버가 UTC로 돌아가더라도 "지금 KST로 몇 년 몇 월인지"를 정확히 구하기 위한 헬퍼.
 // 자정 무렵(KST 00:00~09:00 = UTC 전날 15:00~24:00)에 서버 로컬 시간대 기준으로 월을 구하면
 // 자칫 하루/한 달 어긋날 수 있어서, UTC 시각에 9시간을 더한 뒤 UTC getter로 읽는 방식을 쓴다.
