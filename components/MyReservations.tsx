@@ -216,7 +216,7 @@ export default function MyReservations() {
                           비밀번호 확인
                         </Button>
                       )}
-                      {(r.status === 'pending' || r.status === 'approved') && (
+                      {(r.status === 'pending' || r.status === 'approved') && canCancelReservation(r.reservation_date, r.start_time) && (
                         <Button
                           size="sm"
                           variant="danger"
