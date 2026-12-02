@@ -1,7 +1,7 @@
 'use server'
 
 import { createAdminClient } from '@/lib/supabase/server'
-import { canReserveTime, OPERATING_HOURS, getKstNow } from '@/lib/utils'
+import { canReserveTime, canCancelReservation, OPERATING_HOURS, getKstNow } from '@/lib/utils'
 import { getWarningStatus } from '@/lib/warnings'
 import { getRemainingReservationHours, getMonthlyReservationHours, RESERVATION_HOURS_LIMIT } from '@/lib/reservationHours'
 import type { ReservationHoursSummary } from '@/lib/reservationHours'
@@ -318,7 +318,9 @@ export async function cancelReservation(
   if (reservation.status === 'rejected') {
     return { success: false, error: '거절된 예약은 취소할 수 없습니다.' }
   }
-
+if (!canCancelReservation(reservation.reservation_date, reservation.start_time)) {
+    return { success: false, error: '이미 지난 예약은 취소할 수 없습니다.' }
+  }
   const { error } = await supabase
     .from('reservations')
     .update({ status: 'cancelled', updated_at: new Date().toISOString() })
