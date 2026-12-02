@@ -8,7 +8,7 @@ import Modal from './ui/Modal'
 import { getUserReservations, cancelReservation, getRoomPassword, getMyRemainingHours } from '@/lib/actions/reservations'
 import { getMyWarnings, getWarningNoticeText } from '@/lib/actions/warnings'
 import { RESERVATION_HOURS_LIMIT } from '@/lib/reservationHours'
-import { padHour, formatDate } from '@/lib/utils'
+import { padHour, formatDate, canCancelReservation } from '@/lib/utils'
 import type { Reservation, Warning, WarningStatus } from '@/types'
 import { KeyRound, Loader2, AlertTriangle, ShieldAlert, Clock } from 'lucide-react'
 
